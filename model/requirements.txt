@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+scikit-learn
+opencv-python-headless
+rasterio
+geopandas
+pyogrio
+shapely
+xarray
+netCDF4
+tables
+pyreadr
+openpyxl
