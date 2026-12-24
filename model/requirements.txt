@@ -12,3 +12,7 @@ netCDF4
 tables
 pyreadr
 openpyxl
+numba
+numpyro
+jax
+h5py

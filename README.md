@@ -1,49 +1,50 @@
 # Global Melt and Flood Visual System
 
-Live site: https://connoryqueen.github.io/global-melt-flood-visual-system/
+An interactive globe of large rock-ice failures that can turn into floods: how often they may happen, how far they may run, and how that could change to 2100.
 
-An interactive globe showing where rock-ice avalanches could turn into floods that reach people, like the August 2026 Langtang disaster in Nepal. It is a static site: no build step, server, API key or outside library.
+**Live site:** https://connoryqueen.github.io/global-melt-flood-visual-system/
 
-## Host it on GitHub Pages
+This is a research screening tool. It is not a forecast, and it must not be used for siting or evacuation.
 
-1. Push these files to the `main` branch, keeping `index.html` at the top level.
-2. In the repository, open **Settings > Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. The site appears at `https://connoryqueen.github.io/global-melt-flood-visual-system/` after the first deploy.
+## What is in it
 
-It also works in a subfolder of an existing Pages site, because every path is relative.
+- A global 0.1° map of modelled failure rate and expected people exposed.
+- 72 location dashboards. They open as you zoom in, or from a link such as `#loc=1&y=2050&s=ssp245&b=30`.
+- A 2025–2100 time slider with three warming pathways, glacier area and estimated rock temperature.
+- A simulated failure for each location: speed-up, avalanche, then flood, at modelled speeds.
+- A look back at the Blatten 2025 acceleration.
 
-## Preview locally
+## The model in five steps
 
-    python3 -m http.server 8000
+1. **Physics.** Rock temperature (Boeckli et al. 2012), warming conducted to 15 m, and ice-joint strength (Mamot et al. 2018) give the share of steep ground losing its ice bond, now and at +1 to +5 °C.
+2. **Multi-level regression.** Physics, terrain, ice, fault, shaking and rock-type terms per cell, nested in 27 mountain ranges and regions.
+3. **Yearly rates.** 70 recorded failures of at least 1 million m³ in 2000–2025 set the scale.
+4. **Runout.** A Voellmy block model on real flow paths, with friction fitted to 31 events.
+5. **Future.** OGGM glacier projections and IPCC AR6 warming levels, with the two unknown sensitivities varied over their full range.
 
-Open http://localhost:8000. Opening `index.html` directly as a file will not load the map.
+## How well it does
 
-## What is here
+| Test (whole ranges held out, exact cells) | Full model | Without climate terms | Relief alone |
+|---|---|---|---|
+| Glacier terrain worldwide | 0.88 | 0.87 | 0.82 |
+| Inside each range | 0.86 | 0.86 | 0.78 |
+| Rock and rock-ice failures, inside ranges | 0.88 | 0.90 | 0.87 |
+| All cold, steep terrain | 0.93 | 0.93 | 0.88 |
 
-- `index.html`: page, globe and controls
-- `assets/`: globe textures, data grids, rivers, borders, past failures
-- `vendor/`: three.js and fonts, stored locally
-- `downloads/`: 14-band GeoTIFF and the top 5% risk cells as CSV
-- `model/`: code that builds every layer
+Fitted on failures up to 2012, it placed 92% of the 39 later cells in its top 10% of area; relief alone placed 69%. The climate terms add little predictive skill, so the results do not show that warming predicts the next site. In a Langtang hindcast with 100 million m³, 24% of runs reached the border at 20.6 km, which the real event did.
 
-## Rebuild the data
+## Run it locally
 
-    pip install -r model/requirements.txt
-    bash model/0_download.sh    # about 3 GB
-    bash model/run.sh           # needs about 8 GB of memory
+```
+python3 -m http.server 8000
+```
 
-This refreshes `assets/` and `downloads/`. The range shares, validation scores, class breaks and river profile in `index.html` are typed in, so update them if results change.
+Then open http://localhost:8000. Opening `index.html` as a file will not load the map data.
 
-## Method
+## Rebuild
 
-Seven factors are scaled 0 to 1 and combined as a weighted geometric mean: relief .25, near-thaw permafrost .20, glacier ice .15, glacier thinning .10, warming .10, melt plus rain .10, seismic shaking .10. Risk is the square root of hazard times downstream exposure.
+`model/0_download.sh`, `model/run.sh`, `model/v2/download.sh`, then `model/v2/run.sh`. A few inputs must be placed by hand; the script lists them. The first-version index scripts remain because they prepare the climate and population inputs.
 
-## Limits
+## Sources and terms
 
-- Screening only. Not a forecast, and not for siting or evacuation.
-- The index barely beats terrain relief alone (AUC 0.89 against 0.87 at 171 sites). Relief does better for rock-ice avalanches (0.93 against 0.89, 16 sites) and in the Americas and New Zealand (0.86 against 0.81).
-- Weights are expert judgement and have not been peer reviewed.
-- Greenland, Antarctica and glacial lakes are not modelled.
-
-See `DATA_LICENSES.md` for source terms. The derived layers are for non-commercial use.
+Every dataset, equation and model is listed in [CITATIONS.md](CITATIONS.md). Terms are in [DATA_LICENSES.md](DATA_LICENSES.md). The GEM seismic input is non-commercial.

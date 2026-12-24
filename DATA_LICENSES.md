@@ -13,6 +13,13 @@ Check each source's current terms before reuse. The seismic input is non-commerc
 | HydroRIVERS | https://www.hydrosheds.org/products/hydrorivers |
 | WorldPop 2020 | https://www.worldpop.org/ |
 | NASA landslide susceptibility | https://gpm.nasa.gov/landslides/projects.html |
+| High Mountain Asia avalanche inventory, Zhong et al. 2024 | https://doi.org/10.5281/zenodo.10458200 |
+| Glacier Bay rock avalanche inventory | https://doi.org/10.5281/zenodo.6510034 |
+| GLiM lithology | https://doi.org/10.1029/2012GC004370 |
+| GEM Global Active Faults | CC BY-SA 4.0, https://github.com/GEMScienceTools/gem-global-active-faults |
+| USGS earthquake catalogue | Public domain, https://earthquake.usgs.gov/ |
+| OGGM standard projections | https://doi.org/10.5281/zenodo.8286065 |
+| GeoNames | CC BY 4.0, https://www.geonames.org/ |
 | Natural Earth | https://www.naturalearthdata.com/ |
 | three.js r128 | MIT, `vendor/three-LICENSE.txt` |
 | Libre Franklin | SIL Open Font License, `vendor/libre-franklin-LICENSE.txt` |
