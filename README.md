@@ -1,4 +1,6 @@
-# Langtang-type cascade risk globe
+# Global Melt and Flood Visual System
+
+Live site: https://connoryqueen.github.io/global-melt-flood-visual-system/
 
 An interactive globe showing where rock-ice avalanches could turn into floods that reach people, like the August 2026 Langtang disaster in Nepal. It is a static site: no build step, server, API key or outside library.
 
@@ -7,7 +9,7 @@ An interactive globe showing where rock-ice avalanches could turn into floods th
 1. Push these files to the `main` branch, keeping `index.html` at the top level.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. The site appears at `https://<user>.github.io/<repository>/` after the first deploy.
+4. The site appears at `https://connoryqueen.github.io/global-melt-flood-visual-system/` after the first deploy.
 
 It also works in a subfolder of an existing Pages site, because every path is relative.
 
