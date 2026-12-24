@@ -1,7 +1,7 @@
 """Collects the numbers shown on the site into data.js and mdata.js."""
 import json,numpy as np,pickle
 o='out/';S='../site_out/';J=json.load(open(o+'ml_meta.json'));M=J['res'];R=json.load(open(o+'rr.json'));A=json.load(open(o+'audit.json'))
-V=[['Glacier terrain worldwide','glacier'],['Inside each range','within_range'],['Rock and rock-ice failures, inside each range','rock_within'],['All cold, steep terrain','world']]
+V=[['Glacier terrain, all regions','glacier'],['Within mountain ranges','within_range'],['Rock and rock-ice failures, within ranges','rock_within'],['All modeled terrain','world']]
 val=[[t]+[round(M[m][k],3) for m in('full','no_climate','relief')] for t,k in V]
 P=[[round(float(a),2),round(float(b),1)] for a,b in json.load(open(o+'prof2.json'))]
 open(S+'data.js','w').write('const RANGES='+json.dumps(R,ensure_ascii=False)+';\nconst VAL='+json.dumps(val)+';\nconst PROF='+json.dumps(P)+';\n')

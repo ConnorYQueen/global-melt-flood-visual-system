@@ -1,5 +1,5 @@
 # Data and software terms
-Check each source's current terms before reuse. The seismic input is non-commercial and share-alike, so treat the derived layers in `assets/` and `downloads/` the same way.
+Check the current terms of each source before reuse. The GEM seismic hazard data are licensed for non-commercial, share-alike use, and the same terms should be applied to the derived layers in `assets/` and `downloads/`.
 
 | Input | Terms or source |
 |---|---|

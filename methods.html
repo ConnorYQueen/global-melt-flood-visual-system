@@ -1,81 +1,81 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How the forecast is made: Global Melt and Flood Visual System</title>
-<meta name="description" content="Each step of the rock-ice failure model explained with interactive figures: what it does, the evidence for it and its weakest point.">
+<title>Methods: Global Melt and Flood Visual System</title>
+<meta name="description" content="Methods, supporting evidence and limitations for the Global Melt and Flood Visual System, with interactive figures.">
 <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/methods.css"></head><body class="me">
-<header id="mt"><div class="w"><a href="index.html">Back to the globe</a>
-<h1>How the forecast is made, and how far to trust it</h1>
-<p>Seven steps turn temperature, terrain and past failures into a chance for one place. Each step below has a figure you can work, the evidence behind it, and its weakest point.</p></div></header>
-<div id="pk"><div class="w"><div><label for="lo">Worked example</label><select id="lo"></select></div><div><label for="bn">Time band from 2027</label><select id="bn"><option value="1">1 year</option><option value="10" selected>10 years</option><option value="30">30 years</option></select></div></div></div>
+<header id="mt"><div class="w"><a href="index.html">Return to the globe</a>
+<h1>Methods and evidence</h1>
+<p>This page describes the seven steps used to estimate the probability of a large rock and ice failure at each location. Each section covers the method, the supporting evidence and the main limitations. Location-specific figures update with the selection below.</p></div></header>
+<div id="pk"><div class="w"><div><label for="lo">Example location</label><select id="lo"></select></div><div><label for="bn">Period starting 2027</label><select id="bn"><option value="1">1 year</option><option value="10" selected>10 years</option><option value="30">30 years</option></select></div></div></div>
 
 <section><div class="w"><h2 id="h0"></h2><p id="p0"></p>
 <div class="fig"><svg id="f0" role="img"></svg><div class="key" id="k0"></div></div>
-<p>This is a long-run chance, like a 100-year flood. It is not a warning, and it cannot name the slope or the date.</p>
-<nav aria-label="Steps"><ol class="toc"><li><a href="#s1">How warm is the rock?</a></li><li><a href="#s2">Can its ice still hold it?</a></li><li><a href="#s3">What else makes a slope fail?</a></li><li><a href="#s4">Does it pick the right places?</a></li><li><a href="#s5">How often does it happen?</a></li><li><a href="#s6">How far does it run?</a></li><li><a href="#s7">How does that change to 2100?</a></li></ol></nav></div></section>
+<p>These are long-term probabilities, comparable to the annual exceedance probabilities used for river flooding. They do not identify a specific slope or date and should not be used as a warning.</p>
+<nav aria-label="Steps"><ol class="toc"><li><a href="#s1">Rock temperature</a></li><li><a href="#s2">Strength of ice-filled joints</a></li><li><a href="#s3">Factors associated with failure</a></li><li><a href="#s4">Testing the spatial predictions</a></li><li><a href="#s5">Failure rates and probabilities</a></li><li><a href="#s6">Runout distance</a></li><li><a href="#s7">Projections to 2100</a></li></ol></nav></div></section>
 
-<section id="s1" class="alt"><div class="w"><h2>1. Rock temperature comes from air, height and sun</h2>
-<p>Ice glues cracked rock together only while it stays frozen. So the first question is where the ground is frozen, and how close it is to thawing.</p>
-<div class="fig"><div class="figh"><b id="t1"></b><div class="ctlr"><label for="w1">Extra warming <output id="o1"></output></label><input type="range" id="w1" min="0" max="5" step="0.1" value="0"></div><div class="seg" id="a1"><button data-v="80" aria-pressed="true">Shaded wall</button><button data-v="260" aria-pressed="false">Sunny wall</button></div></div><svg id="f1" role="img"></svg><p class="cap" id="c1"></p></div>
-<div class="eq">T<sub>rock</sub> = 1.677 + 1.096 × T<sub>air</sub> + 0.019 × sunlight</div>
-<dl class="led"><dt>What we do</dt><dd>Air temperature drops 6.5 °C per kilometre of height. A published equation adds the warmth of direct sun on each slope and direction.<sup data-c="wc,boe,tiles"></sup> Recent warming is then conducted down to 15 m, which takes years.<sup data-c="cj,be"></sup></dd>
-<dt>Why it holds up</dt><dd>The equation was fitted to measured rock temperatures on steep Alpine walls, with a typical error of 1.6 °C. That error is averaged over in the next step.</dd>
-<dt>Weakest point</dt><dd>It has not been checked outside the Alps here. It ignores shadows from neighbouring peaks, so deep Himalayan valleys are probably colder than shown.</dd></dl></div></section>
+<section id="s1" class="alt"><div class="w"><h2>1. Rock temperature</h2>
+<p>Ice in rock joints helps stabilize steep slopes in permafrost. The first step estimates where steep rock is frozen and how close it is to thawing.</p>
+<div class="fig"><div class="figh"><b id="t1"></b><div class="ctlr"><label for="w1">Additional warming <output id="o1"></output></label><input type="range" id="w1" min="0" max="5" step="0.1" value="0"></div><div class="seg" id="a1"><button data-v="80" aria-pressed="true">Shaded slope</button><button data-v="260" aria-pressed="false">Sunlit slope</button></div></div><svg id="f1" role="img"></svg><p class="cap" id="c1"></p></div>
+<div class="eq">T<sub>rock</sub> = 1.677 + 1.096 × T<sub>air</sub> + 0.019 × solar radiation</div>
+<dl class="led"><dt>Method</dt><dd>Air temperature is adjusted for elevation using a lapse rate of 6.5 °C per kilometer. A published regression converts air temperature and potential solar radiation to rock surface temperature for each slope angle and aspect.<sup data-c="wc,boe,tiles"></sup> A heat conduction calculation then estimates how much of the recent warming has reached a depth of 15 m.<sup data-c="cj,be"></sup></dd>
+<dt>Evidence</dt><dd>The regression was developed from temperature measurements on steep rock walls in the European Alps and has a residual standard error of 1.6 °C. This error is included in the strength calculation in step 2.</dd>
+<dt>Limitations</dt><dd>The regression has not been validated outside the Alps for this project. It does not account for shading by surrounding peaks, so rock in deep Himalayan valleys is probably colder than estimated.</dd></dl></div></section>
 
-<section id="s2"><div class="w"><h2>2. Ice in the cracks weakens well before it melts</h2>
-<p>Picture a 15 m slab resting on an ice-filled crack. Gravity pulls it down the slope, and the ice resists. Warm the ice and its resistance falls, while the pull stays the same.</p>
+<section id="s2"><div class="w"><h2>2. Strength of ice-filled joints</h2>
+<p>This step considers a rock slab 15 m thick resting on an ice-filled joint. The slab is stable while the shear strength of the joint exceeds the downslope component of its weight. Joint strength decreases as the ice warms, while the downslope stress does not change.</p>
 <div class="fig two"><div><div class="figh"><div class="ctlr"><label for="g2">Slope angle <output id="o2a"></output></label><input type="range" id="g2" min="35" max="75" value="60"></div><div class="ctlr"><label for="w2">Ice temperature <output id="o2b"></output></label><input type="range" id="w2" min="-8" max="-0.5" step="0.1" value="-4"></div></div><svg id="f2a" role="img"></svg></div><div><svg id="f2b" role="img"></svg></div><p class="cap" id="c2"></p></div>
-<div class="eq">Resistance = load × (0.42 − 0.21 T) + (53.3 − 73.5 T) kPa</div>
-<dl class="led"><dt>What we do</dt><dd>For every steep pixel we compare pull with resistance, allowing for the laboratory error and the 1.6 °C temperature error. Averaged over a cell, this gives the share of steep ground whose ice bond is failing, now and with 1 to 5 °C more warming.<sup data-c="mam"></sup></dd>
-<dt>Why it holds up</dt><dd>The strength equation comes from shearing real ice-filled rock joints in a laboratory, between −8 and −0.5 °C and at loads of 100 to 400 kPa. A 15 m slab falls in or near that range.</dd>
-<dt>Weakest point</dt><dd>One slab thickness stands in for every slope. Real walls have rock bridges, water pressure and crack patterns nobody has mapped. Steeper than about 60°, the load drops below the tested range.</dd></dl></div></section>
+<div class="eq">Shear strength = normal stress × (0.42 − 0.21 T) + (53.3 − 73.5 T) kPa</div>
+<dl class="led"><dt>Method</dt><dd>Shear stress and shear strength are compared for every steep pixel, including the uncertainty in the laboratory equation and in rock temperature. The results are averaged over each grid cell to give the proportion of steep terrain where ice-filled joints are no longer strong enough to hold the slab. The calculation is repeated for 1 to 5 °C of additional warming.<sup data-c="mam"></sup></dd>
+<dt>Evidence</dt><dd>The strength equation is based on laboratory shear tests of ice-filled rock joints at temperatures from −8 to −0.5 °C and normal stresses from 100 to 400 kPa. The stresses beneath a 15 m slab are within or close to this range.</dd>
+<dt>Limitations</dt><dd>A single slab thickness is used for all slopes. Intact rock bridges, water pressure and joint orientation also affect stability, but global data are not available. On slopes steeper than about 60°, the normal stress falls below the tested range.</dd></dl></div></section>
 
-<section id="s3" class="alt"><div class="w"><h2>3. Ice, relief and faults matter most. Thaw adds a smaller push</h2>
-<p>The model compares 224 cells where failures are recorded with cells where none are. It learns how much each ingredient shifts the odds.<sup data-c="gfd,hma,glba"></sup></p>
-<div class="fig"><b>Change in odds for a typical step up in each ingredient</b><svg id="f3a" role="img"></svg><p class="cap">A typical step is one standard deviation across all modelled cells. Dots are best estimates and bars are 90% ranges. A bar that crosses the middle line has no clear effect.</p></div>
-<h3>Ranges with few records borrow from the rest</h3>
-<p>A range with no recorded failures is not safe, only unproven. The model pulls such ranges towards what their terrain suggests, and gives them wide bars.</p>
-<div class="fig"><b>Large failures a year, by range</b><div class="key"><span><i class="o"></i>Recorded, 2000–2025</span><span><i class="f"></i>Model, with 90% range</span></div><svg id="f3b" role="img"></svg><p class="cap">The scale is logarithmic: each gridline is ten times the last. Ranges with no records have no open dot.</p></div>
-<dl class="led"><dt>What we do</dt><dd>A multi-level regression in three layers: cells, inside mountain ranges, inside the world.<sup data-c="nut,npy"></sup> Inputs are relief, very steep ground, glacier cover and thinning, failing ice bonds, faults, past shaking, weak rock, melt and warming.<sup data-c="rgi,hug,gaf,usgs,glim"></sup></dd>
-<dt>Why it holds up</dt><dd>The strongest terms make physical sense, and thaw has the expected sign. An earlier fit had two overlapping thaw terms with opposite signs, which could not be explained. We removed one. Scores fell by about 0.01 and every term can now be read plainly.</dd>
-<dt>Weakest point</dt><dd>These are associations, not causes. The records are mostly of glacier-related failures, so glacier cover partly reflects what was looked for.</dd></dl></div></section>
+<section id="s3" class="alt"><div class="w"><h2>3. Factors associated with failure</h2>
+<p>A regression model compares the 224 grid cells that contain recorded failures with cells that do not. Glacier cover, local relief and proximity to active faults have the strongest associations with failure. The thaw variable from step 2 has a smaller positive association.<sup data-c="gfd,hma,glba"></sup></p>
+<div class="fig"><b>Change in odds of failure per one standard deviation increase</b><svg id="f3a" role="img"></svg><p class="cap">Points show median estimates and bars show 90% credible intervals. Variables shown in gray have intervals that include no change.</p></div>
+<h3>Estimates by mountain range</h3>
+<p>Some mountain ranges have few or no recorded failures, which may reflect limited observation. The multilevel structure estimates rates for these ranges from their terrain and from the overall pattern across all ranges. Their intervals are correspondingly wide.</p>
+<div class="fig"><b>Failures of at least 1 million m³ per year</b><div class="key"><span><i class="o"></i>Recorded, 2000–2025</span><span><i class="f"></i>Model estimate and 90% interval</span></div><svg id="f3b" role="img"></svg><p class="cap">The horizontal axis is logarithmic. Open circles are omitted for ranges with no recorded failures.</p></div>
+<dl class="led"><dt>Method</dt><dd>The model is a Bayesian multilevel regression with grid cells nested within mountain ranges.<sup data-c="nut,npy"></sup> The predictors are local relief, very steep terrain, glacier cover, glacier thinning, weakened ice-filled joints, distance to active faults, past earthquake shaking, weak rock, peak melt and rainfall, and recent warming.<sup data-c="rgi,hug,gaf,usgs,glim"></sup></dd>
+<dt>Evidence</dt><dd>The strongest associations are consistent with established causes of slope failure, and the thaw variable has the expected direction. An earlier version included two highly correlated thaw variables with opposite signs. One was removed, which lowered the cross-validation score by about 0.01 and made the coefficients interpretable.</dd>
+<dt>Limitations</dt><dd>The coefficients describe statistical associations and do not establish causation. Most of the recorded failures come from inventories of glacier-related events, so the association with glacier cover is partly a result of how the data were collected.</dd></dl></div></section>
 
-<section id="s4"><div class="w"><h2>4. It put 92% of later failures in 10% of the terrain</h2>
-<p>We hid everything after 2012, fitted the model, and ranked all terrain from most to least likely. Then we checked where 39 newly affected cells turned up.</p>
-<div class="fig two"><div><b>Share of later failures found, searching from the top</b><div class="key"><span style="color:var(--red)">Model</span><span style="color:var(--blue)">Relief alone</span><span style="color:var(--mut)">Random guess</span></div><svg id="f4a" role="img"></svg></div><div><b>Score lost when one ingredient is removed</b><svg id="f4b" role="img"></svg></div><p class="cap" id="c4"></p></div>
-<dl class="led"><dt>What we do</dt><dd>Two tests: later years hidden, and whole mountain ranges hidden. The score asks how often the model ranks a true failure cell above an ordinary one. 0.5 is a coin toss and 1.0 is perfect.</dd>
-<dt>Why it holds up</dt><dd>The model never saw the answers it was scored on, and it is compared with a simple rival, relief alone.</dd>
-<dt>Weakest point</dt><dd>Removing thaw or warming does not hurt the score. The full model is even slightly below the version without climate terms. So past data support <em>where</em> failures cluster, not that warming predicts the next one.</dd></dl></div></section>
+<section id="s4"><div class="w"><h2>4. Testing the spatial predictions</h2>
+<p>The model was refitted using only failures recorded up to 2012, and all terrain was ranked by predicted likelihood. The ranking was then compared with the 39 additional cells where failures were recorded after 2012. Of these, 92% were in the highest-ranked 10% of terrain.</p>
+<div class="fig two"><div><b>Proportion of post-2012 failures captured</b><div class="key"><span style="color:var(--red)">Model</span><span style="color:var(--blue)">Local relief only</span><span style="color:var(--mut)">No skill</span></div><svg id="f4a" role="img"></svg></div><div><b>Change in score when a variable is removed</b><svg id="f4b" role="img"></svg></div><p class="cap" id="c4"></p></div>
+<dl class="led"><dt>Method</dt><dd>Two tests were used. The first withheld all failures after 2012, and the second withheld entire mountain ranges. The score for the second test is the area under the ROC curve, which is the probability that a cell with a recorded failure ranks above a cell without one. A value of 0.5 indicates no skill and 1.0 is a perfect score.</dd>
+<dt>Evidence</dt><dd>In both tests the model was evaluated on data that were not used for fitting. It performed better than a ranking based on local relief alone.</dd>
+<dt>Limitations</dt><dd>Removing the thaw or warming variables does not reduce the score, and the model without climate variables scores slightly higher than the full model. The tests support the predicted spatial pattern of failures. They do not show that warming improves the prediction.</dd></dl></div></section>
 
-<section id="s5" class="alt"><div class="w"><h2>5. About 2.7 large failures a year, turned into a chance</h2>
-<p>There are 70 recorded failures of at least 1 million m³ from 2000 to 2025. That count sets the overall scale.</p>
-<div class="fig"><b>Recorded large failures each year</b><svg id="f5a" role="img"></svg><p class="cap" id="c5a"></p></div>
-<div class="fig"><b>A real forecast check: fitted to 2000–2012, asked about 2013–2025</b><div class="key"><span><i class="f"></i>Forecast, with 90% range</span><span><i class="o"></i>What happened</span></div><svg id="f5b" role="img"></svg><p class="cap" id="c5b"></p></div>
-<div class="eq">Chance in a band = 1 − e<sup>−(yearly rate × years)</sup></div><p id="p5"></p>
-<dl class="led"><dt>What we do</dt><dd>Each cell gets a yearly rate. We add the cells within 20 km of a place, multiply by the years, and convert to a chance.</dd>
-<dt>Why it holds up</dt><dd id="d5"></dd>
-<dt>Weakest point</dt><dd>Failures come in clusters in Alaska, mostly 2015–2016, so chances there are less certain than shown. Missed events in remote ranges would push true rates higher everywhere.</dd></dl></div></section>
+<section id="s5" class="alt"><div class="w"><h2>5. Failure rates and probabilities</h2>
+<p>The inventories contain 70 failures of at least 1 million m³ between 2000 and 2025, an average of 2.7 per year. This count determines the overall failure rate in the model.</p>
+<div class="fig"><b>Recorded failures of at least 1 million m³ per year</b><svg id="f5a" role="img"></svg><p class="cap" id="c5a"></p></div>
+<div class="fig"><b>Predicted and recorded failures, 2013–2025</b><div class="key"><span><i class="f"></i>Prediction and 90% interval</span><span><i class="o"></i>Recorded</span></div><svg id="f5b" role="img"></svg><p class="cap" id="c5b"></p></div>
+<div class="eq">Probability = 1 − e<sup>−(annual rate × years)</sup></div><p id="p5"></p>
+<dl class="led"><dt>Method</dt><dd>The model estimates an annual failure rate for each grid cell. For each location, the rates of all cells within 20 km are summed and converted to a probability for the selected period, assuming that failures occur independently.</dd>
+<dt>Evidence</dt><dd id="d5"></dd>
+<dt>Limitations</dt><dd>Failures in Alaska were clustered in 2015 and 2016, so the intervals for Alaskan locations are probably too narrow. Some failures in remote areas are likely missing from the inventories, in which case actual rates are higher than estimated.</dd></dl></div></section>
 
-<section id="s6"><div class="w"><h2>6. Runout is a block sliding down the real valley</h2>
-<p>The falling mass speeds up on steep ground and loses energy to friction and turbulence. It stops when friction wins.</p>
-<div class="fig"><b id="t6"></b><div class="key"><span style="color:var(--red)">Speed</span><span style="color:var(--mut)">Valley floor</span></div><svg id="f6a" role="img"></svg><p class="cap" id="c6a"></p></div>
-<div class="fig"><b>31 real events, each predicted without using itself</b><div class="key"><span><i class="f"></i>Predicted, with 80% range</span><span><i class="o"></i>Measured distance</span></div><svg id="f6b" role="img"></svg><p class="cap" id="c6b"></p></div>
-<dl class="led"><dt>What we do</dt><dd>A Voellmy block model follows the steepest path on 130 m terrain.<sup data-c="voe,koe,tiles"></sup> Friction is fitted to 31 mapped events in High Mountain Asia.<sup data-c="hma"></sup> Each place gets 1,500 runs with volumes drawn from recorded failures.</dd>
-<dt>Why it holds up</dt><dd id="d6"></dd>
-<dt>Weakest point</dt><dd>One block cannot spread, split, dam a river or pick up water. Langtang ran past the border at 20.6 km, which 24% of its 100 million m³ runs reached. We first drew volumes from a power law, tested it, and dropped it because it did not fit the records.</dd></dl></div></section>
+<section id="s6"><div class="w"><h2>6. Runout distance</h2>
+<p>Runout is simulated by treating the avalanche as a single mass moving along the valley. Its speed depends on slope, basal friction and turbulent resistance, and the simulation ends when the mass comes to rest.</p>
+<div class="fig"><b id="t6"></b><div class="key"><span style="color:var(--red)">Speed</span><span style="color:var(--mut)">Elevation profile</span></div><svg id="f6a" role="img"></svg><p class="cap" id="c6a"></p></div>
+<div class="fig"><b>Predicted and observed runout for 31 events</b><div class="key"><span><i class="f"></i>Prediction and 80% interval</span><span><i class="o"></i>Observed distance</span></div><svg id="f6b" role="img"></svg><p class="cap" id="c6b"></p></div>
+<dl class="led"><dt>Method</dt><dd>A Voellmy model is applied along the steepest downslope path in elevation data with a resolution of about 130 m.<sup data-c="voe,koe,tiles"></sup> The friction parameter was calibrated on 31 mapped events in High Mountain Asia.<sup data-c="hma"></sup> For each location, 1,500 simulations were run with volumes sampled from recorded failures.</dd>
+<dt>Evidence</dt><dd id="d6"></dd>
+<dt>Limitations</dt><dd>A single-mass model cannot represent spreading, flow division, river damming or the addition of water. The 2026 Langtang event passed the border crossing at 20.6 km, a distance reached by 24% of simulations with a volume of 100 million m³. A power-law volume distribution was also tested but did not fit the recorded volumes.</dd></dl></div></section>
 
-<section id="s7" class="alt"><div class="w"><h2>7. The future depends most on things nobody knows yet</h2>
-<p>Two forces pull against each other. Warmer rock is weaker, but less ice means less to fall and melt. We vary how strongly each one counts, from not at all to as strongly as the evidence allows.</p>
+<section id="s7" class="alt"><div class="w"><h2>7. Projections to 2100</h2>
+<p>Warming affects the projected failure rate in two opposing ways. It weakens frozen rock, which raises the rate, and it reduces glacier area, which lowers the rate in the model. The strength of both effects is poorly known, so each was varied from no effect to the upper limit supported by the data.</p>
 <div class="fig"><div class="figh"><b id="t7"></b><div class="seg" id="y7"><button data-v="2050" aria-pressed="false">2050</button><button data-v="2100" aria-pressed="true">2100</button></div></div><svg id="f7a" role="img"></svg><p class="cap" id="c7"></p></div>
-<div class="fig two"><div><b>World warming above 1850–1900</b><svg id="f7b" role="img"></svg></div><div><b>Glacier area left here</b><svg id="f7c" role="img"></svg></div><p class="cap">Blue is low emissions, dark is the middle pathway and red is very high emissions. Glacier lines are medians of five climate models.<sup data-c="ar6,ogp,ogs"></sup></p></div>
-<dl class="led"><dt>What we do</dt><dd>Warming follows three IPCC pathways, scaled to how fast each place has warmed against the world.<sup data-c="ar6,igcc,be"></sup> Every glacier has its own OGGM projection.<sup data-c="ogg,ogp"></sup></dd>
-<dt>Why it holds up</dt><dd id="d7"></dd>
-<dt>Weakest point</dt><dd>This step cannot be tested yet. Bare walls may stay unstable for decades or centuries after the ice leaves,<sup data-c="bal"></sup> and no dataset fixes how long. Treat the curves as “if this, then that”.</dd></dl></div></section>
+<div class="fig two"><div><b>Global warming relative to 1850–1900</b><svg id="f7b" role="img"></svg></div><div><b>Glacier area at the selected location</b><svg id="f7c" role="img"></svg></div><p class="cap">Low emissions (SSP1-2.6) are shown in blue, intermediate emissions (SSP2-4.5) in black (white in dark mode) and very high emissions (SSP5-8.5) in red. Glacier values are medians of five climate models.<sup data-c="ar6,ogp,ogs"></sup></p></div>
+<dl class="led"><dt>Method</dt><dd>Global warming follows three IPCC scenarios. Local warming is scaled by the ratio of the observed local trend to the global trend.<sup data-c="ar6,igcc,be"></sup> Glacier area is taken from OGGM projections for individual glaciers.<sup data-c="ogg,ogp"></sup></dd>
+<dt>Evidence</dt><dd id="d7"></dd>
+<dt>Limitations</dt><dd>The projections cannot yet be tested against observations. Slopes may remain unstable for decades to centuries after glacier retreat,<sup data-c="bal"></sup> and the duration is not well constrained. The projections are conditional on the scenarios and assumptions listed here.</dd></dl></div></section>
 
-<section><div class="w"><h2>Every assumption, and what stands behind it</h2>
-<p>“Tested” means checked against data on this page. “Published” means taken from a cited study. “Judgement” means our choice, which others could reasonably make differently.</p>
-<div class="scroll"><table class="as"><thead><tr><th>Assumption</th><th>Basis</th><th>If it is wrong</th></tr></thead><tbody id="as"></tbody></table></div></div></section>
+<section><div class="w"><h2>Assumptions</h2>
+<p>The basis for each assumption is listed as tested (evaluated against data on this page), published (taken from a cited study) or judgment (chosen for this project).</p>
+<div class="scroll"><table class="as"><thead><tr><th>Assumption</th><th>Basis</th><th>Effect if incorrect</th></tr></thead><tbody id="as"></tbody></table></div></div></section>
 
-<section class="alt"><div class="w"><h2>Questions you are likely to be asked</h2><div class="qa" id="qa"></div></div></section>
+<section class="alt"><div class="w"><h2>Frequently asked questions</h2><div class="qa" id="qa"></div></div></section>
 
-<section><div class="w"><h2>Sources</h2><p>Numbers match the citations above and on the <a href="index.html">main page</a>. The checks can be rerun with <a href="https://github.com/ConnorYQueen/global-melt-flood-visual-system/tree/main/model/v2">the published code</a>.</p><div id="src"></div></div></section>
+<section><div class="w"><h2>Sources</h2><p>Reference numbers are the same on this page and the <a href="index.html">main page</a>. Code for the model and the tests is available on <a href="https://github.com/ConnorYQueen/global-melt-flood-visual-system/tree/main/model/v2">GitHub</a>.</p><div id="src"></div></div></section>
 <script src="assets/refs.js"></script><script src="assets/mdata.js"></script><script src="assets/methods.js"></script></body></html>

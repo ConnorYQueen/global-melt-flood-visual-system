@@ -36,8 +36,8 @@ Numbers match the bracketed citations on the site.
 
 - [24] Boeckli et al. 2012. A statistical approach to modelling permafrost distribution in the European Alps. The Cryosphere. Rock-temperature equation. <https://doi.org/10.5194/tc-6-125-2012>
 - [25] Mamot et al. 2018. A temperature- and stress-controlled failure criterion for ice-filled permafrost rock joints. The Cryosphere. Ice-joint strength equation. <https://doi.org/10.5194/tc-12-3333-2018>
-- [26] Carslaw and Jaeger 1959. Conduction of Heat in Solids, 2nd ed. Oxford. Warming reaching 15 m depth.
-- [27] Boore et al. 2014. NGA-West2 equations for PGA, PGV and PSA. Earthquake Spectra. Past shaking. <https://doi.org/10.1193/070113EQS184M>
+- [26] Carslaw and Jaeger 1959. Conduction of Heat in Solids, 2nd ed. Oxford. Used for warming at 15 m depth.
+- [27] Boore et al. 2014. NGA-West2 equations for PGA, PGV and PSA. Earthquake Spectra. Used for past earthquake shaking. <https://doi.org/10.1193/070113EQS184M>
 - [28] Wells and Coppersmith 1994. Magnitude, rupture length and width relationships. BSSA. <https://doi.org/10.1785/BSSA0840040974>
 - [29] Voellmy 1955. Über die Zerstörungskraft von Lawinen. Schweizerische Bauzeitung 73. Flow resistance.
 - [30] Körner 1976. Reichweite und Geschwindigkeit von Bergstürzen und Fließschneelawinen. Rock Mechanics. <https://doi.org/10.1007/BF01259363>
@@ -51,10 +51,10 @@ Numbers match the bracketed citations on the site.
 - [35] Maussion et al. 2019. The Open Global Glacier Model (OGGM) v1.1. Geosci. Model Dev. <https://doi.org/10.5194/gmd-12-909-2019>
 - [36] Schuster et al. 2023. OGGM standard projections, v1.0. Per-glacier files v2023.3, CMIP6. <https://doi.org/10.5281/zenodo.8286065>
 - [37] Schuster, Rounce and Maussion 2023. Glacier projections sensitivity to temperature-index model choices. Annals of Glaciology. <https://doi.org/10.1017/aog.2023.57>
-- [38] IPCC 2021. AR6 WGI Summary for Policymakers, Table SPM.1. Warming by pathway. <https://doi.org/10.1017/9781009157896.001>
+- [38] IPCC 2021. AR6 WGI Summary for Policymakers, Table SPM.1. Global warming by scenario. <https://doi.org/10.1017/9781009157896.001>
 - [39] Forster et al. 2025. Indicators of Global Climate Change 2024. ESSD. Present warming level. <https://doi.org/10.5194/essd-17-2641-2025>
-- [40] Ballantyne 2002. Paraglacial geomorphology. Quaternary Science Reviews. Delayed slope response after ice loss. <https://doi.org/10.1016/S0277-3791(02)00005-7>
-- [49] Taylor et al. 2023. Glacial lake outburst floods threaten millions globally. Nature Communications. Not modelled here. <https://doi.org/10.1038/s41467-023-36033-x>
+- [40] Ballantyne 2002. Paraglacial geomorphology. Quaternary Science Reviews. Slope response after glacier retreat. <https://doi.org/10.1016/S0277-3791(02)00005-7>
+- [49] Taylor et al. 2023. Glacial lake outburst floods threaten millions globally. Nature Communications. Not modeled here. <https://doi.org/10.1038/s41467-023-36033-x>
 
 ## Slope acceleration
 
