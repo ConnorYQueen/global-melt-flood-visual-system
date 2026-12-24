@@ -7,6 +7,7 @@ from numba import njit
 from multiprocessing import Pool
 from scipy import ndimage as nd
 K=3600;R=1800
+GX=np.array([-2.85697,-1.355626,0.,1.355626,2.85697]);GW=np.array([.0112574,.2220759,.5333333,.2220759,.0112574])
 def pisr():
   la=np.arange(-60,85);sl=np.arange(0,91,5);az=np.arange(0,360,15);T=np.zeros((len(la),len(sl),len(az)),np.float32)
   S0=1361.;D=np.arange(8,366,15.2);h=np.radians(np.arange(-180,180,10)+5)
@@ -41,16 +42,19 @@ def run(z,lat,lon,t0,dem0,pga,warm,PT,DT,out,px0,D):
       out[o,1]+=1;out[o,2]+=sd>=40;out[o,3]+=T0;out[o,4]+=q
       k=.5*pga[ri,cj];c=math.cos(sl);s=math.sin(sl);sg=g*D*c*c;ta=g*D*s*c
       sg2=max(sg-k*g*D*s*c,20.);ta2=ta+k*g*D*c*c
-      for m in range(DT.shape[0]):
-        T=T0+warm[ri,cj]+DT[m]
-        if T0>-.5: continue           # not ice-bonded in the baseline climate
-        if T<-12: continue
-        if T>-.5: p=1.;p2=1.          # ice bond lost
-        else:
-          Tc=max(T,-8.);S=sg*(.42-.21*Tc)+53.3-73.5*Tc;sd_=math.sqrt((sg*.15)**2+(sg*.06*Tc)**2+20.6**2+(8.8*Tc)**2)
-          p=phi((ta-S)/sd_);S2=sg2*(.42-.21*Tc)+53.3-73.5*Tc;p2=phi((ta2-S2)/sd_)
-        out[o,5+m]+=p
-        if m==0: out[o,5+DT.shape[0]]+=p2
+      # the 1.62 C residual error of the rock-temperature equation is averaged over with 5 Gauss-Hermite nodes
+      for u in range(5):
+        Tu=T0+1.62*GX[u]
+        if Tu>-.5: continue           # not ice-bonded in the baseline climate
+        for m in range(DT.shape[0]):
+          T=Tu+warm[ri,cj]+DT[m]
+          if T<-12: continue
+          if T>-.5: p=1.;p2=1.          # ice bond lost
+          else:
+            Tc=max(T,-8.);S=sg*(.42-.21*Tc)+53.3-73.5*Tc;sd_=math.sqrt((sg*.15)**2+(sg*.06*Tc)**2+20.6**2+(8.8*Tc)**2)
+            p=phi((ta-S)/sd_);S2=sg2*(.42-.21*Tc)+53.3-73.5*Tc;p2=phi((ta2-S2)/sd_)
+          out[o,5+m]+=p*GW[u]
+          if m==0: out[o,5+DT.shape[0]]+=p2*GW[u]
 DT=np.array([0.,1,2,3,4,5])
 def init():
   global t0f,e0f,pg,wm,PT

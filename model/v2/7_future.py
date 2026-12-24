@@ -1,6 +1,6 @@
 """Future rates by location and for the globe. Everything here is a scenario calculation, not a forecast.
 rate(t) = sum over cells of rate_now * exp(b_ice*change in ice term) * (weak share at t / weak share now)^g; both exponents are unknown:
-h ~ U(0,1) scales the ice term (0: walls stay as prone after the ice has gone; 1: failures need ice, as the glacier-based catalogue implies), g ~ U(0,1)."""
+h ~ U(0,1) scales the ice term (0: walls stay as prone after the ice has gone; 1: failures need ice, as the glacier-based catalogue implies), g ~ U(0,1.3), from no response to the top of the 90% range that the fitted thaw term implies across places."""
 import numpy as np,json,cv2,pandas as pd,csv
 from scipy.spatial import cKDTree
 I=np.load('out/ml_in.npz');M=json.load(open('out/ml_meta.json'));lam=np.load('out/lam.npy').astype(float);post=np.load('out/post.npz');B=post['b'][::4]
@@ -12,7 +12,7 @@ SS={'ssp126':[1.4,1.5,1.7,1.8,1.8],'ssp245':[1.4,1.5,2.0,2.7,2.85],'ssp585':[1.4
 def lsat(ix,d): # log ratio of weak share at local warming d
   x=np.clip(d*amp[ix],0,5);i=np.minimum(x.astype(int),4);f=x-i;n=np.arange(len(ix));L=LS[ix];return L[n,i]*(1-f)+L[n,i+1]*f
 D=np.load('out/og.npy',allow_pickle=True).item();G=['MPI-ESM1-2-HR','GFDL-ESM4','MRI-ESM2-0','EC-Earth3','CESM2'];yi=np.arange(2025,2101,5)-2000
-loc=json.load(open('out/loc.json'));rs=np.random.default_rng(3);nd=lam.shape[1];bi=M['cols'].index('ice');sdi=M['sd'][bi];g_=rs.uniform(0,1,nd);h_=rs.uniform(0,1,nd);gc=rs.integers(0,5,nd)
+loc=json.load(open('out/loc.json'));rs=np.random.default_rng(3);nd=lam.shape[1];bi=M['cols'].index('ice');sdi=M['sd'][bi];g_=rs.uniform(0,1.3,nd);h_=rs.uniform(0,1,nd);gc=rs.integers(0,5,nd)
 for l in loc:
   ix=np.array(l['nb']);l['fut']={};l['gfut']={}
   for s in SS:
@@ -27,6 +27,13 @@ for l in loc:
       ls=lsat(ix,dG[s][t]);fa=A[gc%len(A),t];ic=np.array([h_[d]*B[d,bi]*(np.log1p(gA[ix]*fa[d])-np.log1p(gA[ix]))/sdi for d in range(nd)]).T
       base=lam[ix];w=base/base.sum(0);r=(base*np.exp(ic+ls[:,None]*g_[None])).sum(0);R[t]=np.percentile(r,[5,50,95]);Th.append(float(np.median((w*np.exp(ls[:,None]*g_[None])).sum(0))));Ic.append(float(np.median((w*np.exp(ic)).sum(0))))
     l['fut'][s]=dict(r=[[float(f'{x:.3g}') for x in q] for q in R],th=np.round(Th,3).tolist(),ic=np.round(Ic,3).tolist())
+  # what each assumption does to the 10-year chance in 2100 and 2050, middle pathway unless stated
+  a5=np.array(l['gfut']['ssp245']['a']);l['tor']={}
+  def one(s,t,h,g,fa,qq=50):
+    ls=lsat(ix,dG[s][t]);ic=h*np.median(B[:,bi])*(np.log1p(gA[ix]*fa)-np.log1p(gA[ix]))/sdi;return float(1-np.exp(-10*np.percentile((lam[ix]*np.exp(ic+ls*g)[:,None]).sum(0),qq)))
+  for t in(5,15):
+    G_=lambda s,k:l['gfut'][s][k][t];m=G_('ssp245','a');y_=str(int(Y[t]));l['tor'][y_]=dict(now=one('ssp245',0,0,0,1.),mid=one('ssp245',t,.5,.65,m),rate=[one('ssp245',t,.5,.65,m,5),one('ssp245',t,.5,.65,m,95)],ice=[one('ssp245',t,1,.65,m),one('ssp245',t,0,.65,m)],thaw=[one('ssp245',t,.5,0,m),one('ssp245',t,.5,1.3,m)],path=[one('ssp126',t,.5,.65,G_('ssp126','a')),one('ssp585',t,.5,.65,G_('ssp585','a'))],glac=[one('ssp245',t,.5,.65,G_('ssp245','lo')),one('ssp245',t,.5,.65,G_('ssp245','hi'))])
+    l['tor'][y_]={k:(round(v,5) if isinstance(v,float) else [round(q,5) for q in v]) for k,v in l['tor'][y_].items()}
   w=np.median(lam[ix],1);w/=w.sum();l['weak']=[round(float((S[ix]*w[:,None]).sum(0)[k]),3) for k in range(6)];l['amp']=round(float((amp[ix]*w).sum()),2);l['warm']=round(float((warm[ix]*w).sum()),2)
   k=l['k'];l['rank']=round(float(area[np.median(lam,1)>np.median(lam[k])].sum()/area.sum()*100),1)
   p=P[k];l['marst']=round(float(p[3]/max(p[1],1)),1) if p[1]>0 else None;l['steep']=round(float(p[1]/p[0]*100),1)
@@ -57,7 +64,7 @@ for r in range(21):
 RR.sort(key=lambda x:-x['share5']);json.dump(RR,open('out/rr.json','w'));print([(x['name'],x['share5'],x['rate'],x['obs']) for x in RR])
 keep=[]
 for l in loc:
-  x={k:l[k] for k in 'i name cc lat lon range lam cell src z0 slope R reach p100 popd hitany sims past npast km zmin uv us zp gla fut gfut weak amp warm rank steep fault shk shky shkm lith gmb maat zs'.split()};n=len(x['uv'])
+  x={k:l[k] for k in 'i name cc lat lon range lam cell src z0 slope R reach p100 popd hitany sims past npast km zmin uv us zp gla fut gfut weak amp warm rank steep fault shk shky shkm lith gmb maat zs tor'.split()};n=len(x['uv'])
   st=max(1,n//150);x['uv']=x['uv'][::st];x['us']=x['us'][::st];x['zp']=x['zp'][::st];keep.append(x)
 json.dump(keep,open('../site_out/loc.json','w'),ensure_ascii=False,separators=(',',':'),default=float)
 for s in SS:

@@ -23,7 +23,7 @@ print(len(ch),dict(zip(names,cnt)))
 gn=pd.read_csv('geo/gn.tsv',sep='\t',header=None,names='name asc la lo cl code cc pop elev dem'.split(),quoting=3,low_memory=False);pk=gn[gn.code.isin(['MT','PK','VLC'])].reset_index(drop=True);gl=gn[gn.code=='GLCR'].reset_index(drop=True);pp=gn[gn.cl=='P'].reset_index(drop=True)
 tp=cKDTree(U(pk.la,pk.lo));tq=cKDTree(U(pp.la,pp.lo));
 cn=gp.read_file('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson').set_index('ISO_A2_EH').ADMIN.to_dict()
-ev=pd.read_pickle('out/events.pkl');te=cKDTree(U(ev.la,ev.lo))
+ev=pd.read_pickle('out/events.pkl');VR=ev[(ev.V>=1)&(ev.y>=1980)].V.values.astype(float);te=cKDTree(U(ev.la,ev.lo))
 reg=pd.read_hdf('oggm/rgi.h5').reset_index();gxy=cKDTree(U(reg.CenLat,reg.CenLon));poly={}
 def shp(r):
   if r not in poly: poly[r]=gp.read_file(glob.glob(f'geo/rgi/{r}/*.shp')[0]);poly[r]['g']=poly[r].geometry;
@@ -63,9 +63,9 @@ for q,k in enumerate(ch):
           la_,lo_=pr.f+(c[0]+.5)*pr.e,pr.c+(c[1]+.5)*pr.a;X_,Y_=px(la_,lo_);yi,xi=int(Y_-y0),int(X_-x0)
           if 0<=yi<n and 0<=xi<n and z[yi,xi]-zz[t]<120: P[t]+=v
   C=np.cumsum(P);first=lambda v:(float(d[np.argmax(C>=v)]) if C[-1]>=v else None)
-  # runout Monte Carlo: Pareto volumes (tail 0.53, 1-500 million m3), friction from calibration
+  # runout Monte Carlo: volumes resampled from recorded failures of at least 1 million m3 since 1980, friction from calibration
   st=np.linspace(0,len(d)-1,min(len(d),900)).astype(int);s,zs,Ps=d[st],zz[st],C[st];nm=1500;Rk=np.zeros(nm);Pk=np.zeros(nm)
-  al=.53;u=rs.random(nm);Vm=(1-u*(1-500**-al))**(-1/al)
+  Vm=np.clip(rs.choice(VR,nm)*np.exp(.1*rs.standard_normal(nm)),1,1000)  # recorded volumes, resampled
   for t in range(nm):
     bb=bs[rs.integers(len(bs))];mu=np.exp(bb[1]+bb[0]*np.log10(Vm[t])+RO['sd']*rs.standard_normal());kk,_=block(s,zs,mu,rs.uniform(500,2000),hflow(Vm[t]));Rk[t]=s[kk]/1000;Pk[t]=Ps[kk]
   sims=[]

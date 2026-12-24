@@ -14,7 +14,7 @@ for n,q in oth.items():
   if q.any(): rng_[q]=len(names);names.append(n)
 P=p[dom];steep=P[:,1]/P[:,0]
 X=pd.DataFrame({'relief':d['rel'][dom]/1000.,'steep40':P[:,2]/P[:,0],'ice':np.log1p(c['gA'][dom]),'thinning':np.clip(-c['gmb'][dom],-.5,2)*(c['gA'][dom]>1e-3),
- 'bond_loss':np.sqrt(P[:,5]/P[:,0]),'bond_warm':np.sqrt(np.maximum(P[:,6]-P[:,5],0)/P[:,0]),'shaking':np.log(g['shake'][dom]+.01),'fault':np.log(g['fault'][dom]+5),
+ 'bond_loss':np.sqrt(P[:,5]/P[:,0]),'shaking':np.log(g['shake'][dom]+.01),'fault':np.log(g['fault'][dom]+5),
  'weak_rock':sum(g['l_'+k][dom] for k in('ss','sm','su','sc','ev')),'water':np.log(c['liqpk'][dom]+10),'warming':c['warm'][dom]})
 mu,sd=X.mean(),X.std();Z=((X-mu)/sd).clip(-4,4).values.astype(np.float32);cols=list(X)
 idx=-np.ones((R,K),int);idx[di,dj]=np.arange(len(di))
